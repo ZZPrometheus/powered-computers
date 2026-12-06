@@ -91,6 +91,100 @@ section { padding-block: 56px; border-top: 1px solid var(--line); scroll-margin-
 .svc li::before { content: "\203a  "; color: var(--accent); font-family: var(--font-mono); }
 .svc .intro { color: var(--fg); margin-bottom: 10px; font-size: 17px; }
 
+/* repair pricing table */
+.sheet {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.ptable {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.ptable th,
+.ptable td {
+  padding: 16px 18px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.ptable thead th {
+  background: #19231f;
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.ptable th:first-child,
+.ptable td:first-child { width: 31%; }
+.ptable th:nth-child(2),
+.ptable td:nth-child(2) { width: 36%; }
+.ptable th:nth-child(3),
+.ptable td:nth-child(3) { width: 33%; }
+.ptable tbody tr:last-child td { border-bottom: 0; }
+.ptable tbody tr:nth-child(even) { background: rgba(255,255,255,.025); }
+.ptable td.use { color: var(--accent); font-weight: 600; }
+.shop-note {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+@media (max-width: 700px) {
+  .sheet { overflow: visible; border: 0; background: transparent; }
+  .ptable, .ptable tbody { display: block; width: 100%; }
+  .ptable thead { display: none; }
+  .ptable tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 14px;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  .ptable tbody tr:nth-child(even) { background: var(--surface); }
+  .ptable td,
+  .ptable th {
+    display: block;
+    width: auto !important;
+    padding: 8px 0;
+    border: 0;
+    min-width: 0;
+  }
+  .ptable td:first-child {
+    grid-column: 1 / -1;
+    padding-top: 2px;
+    color: var(--fg);
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .ptable td:not(:first-child) {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .ptable td:not(:first-child)::before {
+    content: attr(data-l);
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .ptable td.use { color: var(--accent); }
+}
+
 /* request */
 .request { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
 .request > * { min-width: 0; }
